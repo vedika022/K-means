@@ -12,11 +12,11 @@ df = pd.read_csv('Customers.csv')
 df.info()
 print(df.tail())
 
-# X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+X = df[['Annual Income ($)', 'Spending Score (1-100)']]
 
-# plt.scatter(X['Annual Income (k$)'], X['Spending Score (1-100)'], c= 'green',marker = 'x', s=50)
-# plt.xlabel("Annual Income (k$)")
-# plt.ylabel('Spending Score (1-100)')
-# plt.title("Annual Income vs Spending Score")
-# plt.grid()
-# plt.show()
+plt.scatter(X['Annual Income ($)'], X['Spending Score (1-100)'], c= 'green',marker = 'x', s=50)
+plt.xlabel("Annual Income ($)")
+plt.ylabel('Spending Score (1-100)')
+plt.title("Annual Income vs Spending Score")
+plt.grid()
+plt.show()
