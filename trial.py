@@ -98,3 +98,58 @@ features_norm = pd.DataFrame(features_norm, columns=features.columns)
 # plt.ylabel('Spending Score (1-100)')
 # plt.show()
 
+wcss = []
+for i in range(1, 11):
+    kmeans = KMeans(n_clusters=i, init='k-means++', max_iter=300, n_init=10, random_state=0)
+    kmeans.fit(X)
+    wcss.append(kmeans.inertia_)
+
+silhouette_coefficients = []
+
+for k in range(2, 11):
+    kmeans = KMeans(n_clusters=k, init='k-means++', max_iter=300, n_init=10, random_state=0)
+    kmeans.fit(X)
+    score = silhouette_score(X, kmeans.labels_)
+    silhouette_coefficients.append(score)
+
+# plt.subplot(2,1,1)
+# plt.plot(range(2,11), silhouette_coefficients)
+# plt.xticks(range(2,11))
+# # plt.xlabel("Number of Clusters")
+# plt.ylabel("Silhouette Coefficient")
+
+# plt.subplot(2,1,2)
+# plt.plot(range(1,11), wcss)
+# # plt.title('Elbow Method',loc='left')
+# plt.xlabel('Number of clusters')
+# plt.ylabel('WCSS')
+
+
+# plt.show()
+
+X = features_norm.to_numpy()
+# print(X)
+
+
+kmeans = KMeans(n_clusters = 11, max_iter = 500, n_init = 10, random_state=0)
+kmeans_preds = kmeans.fit_predict(X)
+
+df['Cluster'] = kmeans_preds
+print(df.groupby(['Cluster'])['Cluster'].count())
+
+
+# Warna untuk 7 cluster
+colors = ['cyan', 'blue', 'green', 'yellow', 'orange', 'purple', 'red','brown','black','grey', 'lightblue']
+
+# # Label cluster
+# labels = ['Luxury', 'Frugal', 'Low Income High Expenditure', 'High Expenditure', 'Cautious', 'Low Income Low Expenditure', 'Moderate']
+plt.figure(figsize = (12, 9))
+for i in range(11):
+    plt.scatter(X[kmeans_preds == i, 0], X[kmeans_preds == i, 1], c = colors[i],  s = 20)
+
+plt.scatter(kmeans.cluster_centers_[:,0], kmeans.cluster_centers_[:, 1], s = 200, c = 'orange', label = 'Centroids')
+plt.title('Clusters of Clients Lifestyle')
+plt.xlabel('Annual Income ($)')
+plt.ylabel('Spending Score (1-100)')
+plt.legend(loc = 'best')
+plt.show()
