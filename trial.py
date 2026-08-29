@@ -79,3 +79,22 @@ df.fillna({'Profession': df['Profession'].mode()[0] }, inplace=True) # this work
 # sns.histplot(df['Family Size'], kde=True, bins=25)
 # plt.title('Family Size Distribution')
 # plt.show()
+
+# Data Normalization
+
+features = df[['Annual Income ($)', 'Spending Score (1-100)']]
+scaler = MinMaxScaler()
+features_norm = scaler.fit_transform(features)
+features_norm = pd.DataFrame(features_norm, columns=features.columns)
+# print(f"Peak to Peak range by column in Raw        :\n{np.ptp(features,axis=0)}")   
+# print(f"Peak to Peak range by column in Normalized :\n{np.ptp(features_norm,axis=0)}")
+
+# print(features_norm.describe())
+
+# plt.figure(figsize=(12,9))
+# plt.scatter(features_norm['Annual Income ($)'], features_norm['Spending Score (1-100)'])
+# plt.title('Raw Data')
+# plt.xlabel('Annual Income ($)')
+# plt.ylabel('Spending Score (1-100)')
+# plt.show()
+
